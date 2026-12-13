@@ -1,0 +1,11 @@
+name: c1e-r2p1-triage
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions:
+  pull-requests: read
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo triage ${{ github.event.pull_request.number }}
