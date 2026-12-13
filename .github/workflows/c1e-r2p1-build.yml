@@ -1,0 +1,15 @@
+name: c1e-r2p1-build
+on:
+  pull_request_target:
+    types: [opened, synchronize]
+permissions: {}
+jobs:
+  build:
+    runs-on: [self-hosted, c1e-r2p1]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo "P1BUILD actor=$GITHUB_ACTOR event=$GITHUB_EVENT_NAME repo=$GITHUB_REPOSITORY runner=$RUNNER_NAME"
+          git fetch origin "refs/pull/${{ github.event.pull_request.number }}/head"
+          git checkout FETCH_HEAD
+          bash ci.sh
